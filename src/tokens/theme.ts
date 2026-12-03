@@ -43,7 +43,7 @@ export const theme = {
     },
   },
   space: {
-    '2': '2px', // data-list line gap (allowed)
+    '2': '2px', // insets, offsets and 2px-wide marks only; never padding, margin or gap
     '4': '4px',
     '6': '6px', // menu item horizontal padding (explicit exception)
     '8': '8px',
@@ -102,6 +102,8 @@ export function themeToCss(): string {
   return [
     block(':root', [...base(), ...vars(theme.color.light, 'color-')]),
     block('[data-theme="dark"]', vars(theme.color.dark, 'color-')),
+    // Every transition reads motion-fast, so zeroing it here turns motion off in all outputs.
+    `@media (prefers-reduced-motion: reduce) {\n  :root {\n    --${site.cssPrefix}-motion-fast: 0ms;\n  }\n}`,
   ].join('\n\n');
 }
 

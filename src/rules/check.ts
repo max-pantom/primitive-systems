@@ -30,6 +30,15 @@ export function checkTokens(): Violation[] {
   return out;
 }
 
+/** 32px or more by box size, by 8px+ block padding around an 18px line, or by the hit area. */
+function tallEnough(r: Rule): boolean {
+  const b = r.base;
+  if (r.nested?.some((n) => n.sel === '::after' && /size-32/.test(n.decls.height ?? ''))) return true;
+  const box = b.height ?? b['min-height'];
+  if (box) return Number(/size-(\d+)/.exec(box)?.[1] ?? 0) >= 32;
+  return /space-(8|12|16|20|24|32)/.test(b['padding-block'] ?? b.padding ?? '') || /size-(32|40|48)/.test(b.width ?? '');
+}
+
 export function checkRules(def: ComponentDef): Violation[] {
   const out: Violation[] = [];
   const add = (rule: string, target: string, message: string) => { if (!excepted(rule, target)) out.push({ rule, target, message }); };
@@ -37,7 +46,7 @@ export function checkRules(def: ComponentDef): Violation[] {
     for (const [state, d] of entries(r)) {
       for (const [prop, value] of Object.entries(d ?? {})) {
         const where = `${r.cls} ${state} ${prop}`;
-        if (/#[0-9a-fA-F]{3,8}\b|rgba?\(|\d+(\.\d+)?(px|rem|em)\b/.test(value) && prop !== 'translate' && prop !== 'rotate') add('tokens-only', r.cls, `${where}: raw value "${value}"`);
+        if (/#[0-9a-fA-F]{3,8}\b|(rgb|hsl)a?\(|\d+(\.\d+)?(px|rem|em)\b|(?<![\w-])(white|black|red|green|blue|yellow|lime|cyan|magenta|gray|grey|orange|purple|pink)(?![\w-])/.test(value) && prop !== 'translate' && prop !== 'rotate') add('tokens-only', r.cls, `${where}: raw value "${value}"`);
         const toks = tokensIn(value);
         if (/^(padding|margin)(-(block|inline|top|bottom|left|right|inline-start|inline-end|block-start|block-end))?$/.test(prop) || prop === 'gap') {
           for (const t of toks) {
@@ -65,6 +74,7 @@ export function checkRules(def: ComponentDef): Violation[] {
       if (!isItem && !/space-12/.test(pi) && !excepted('control-padding', r.cls)) add('control-padding', r.cls, `padding-inline is ${pi}, controls use space-12`);
       if (isItem && !(pi.includes('space-6') && /space-4/.test(b['padding-block'] ?? ''))) add('menu-item', r.cls, 'menu item must be 6px sides and 4px top/bottom');
     }
+    if (b.cursor === 'pointer' && !tallEnough(r)) add('touch-target', r.cls, 'under 32px tall: give it size-32 or the shared hit area (SMALL_TARGETS)');
     const surface = b.outline?.includes('color-ring') && (b['padding-inline'] || b.padding) && !b.cursor;
     if (surface) {
       const side = b['padding-inline'] ?? b.padding;

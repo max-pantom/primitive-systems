@@ -2,6 +2,14 @@
 
 Generated from `src/changelog.ts`. Components are marked **New** or **Refined** in the catalog and in `list_components` (`mark`, `since`).
 
+## 0.14.0 — Cloudflare, SYSTEM.md, touch targets, reduced motion
+- The site, MCP, API and runtime now live at the origin in site.url (Cloudflare Pages).
+- New: SYSTEM.md, the written brief for how anything built with the library looks, spaces, reads and behaves.
+- Refined: controls drawn under 32px (menu item, checkbox, switch, radio, close buttons and more) carry an invisible 32px hit area. New rule touch-target.
+- Refined: prefers-reduced-motion turns off transitions through the motion-fast token. Re-emit theme.css to get it.
+- Refined: changing figures (tables, pager, calendar, stat value, timer) use tabular numbers.
+- The tokens-only check now catches named colours and hsl(). The colour picker hue bar and thumb are documented exceptions.
+
 ## 0.13.0 — Media timeline, editor and input pieces
 - New: Media Timeline, a video-editor timeline. Tracks and clips on a ruler, a playhead you scrub (pointer or keyboard), drag to move clips between tracks, drag edges to trim, split at the playhead, snapping (toggle), zoom (buttons or Ctrl/⌘ + scroll), playback, timecode in frames. Clips never overlap; every action works by keyboard.
 - New: Rich Text (toolbar with bold, italic, underline, heading, quote, lists, link and undo/redo; plain-text paste; links validated), Mention Input (@people, #topics or /commands with a suggestion list) and Segmented Progress (a bar made of steps, with the current one partly filled).

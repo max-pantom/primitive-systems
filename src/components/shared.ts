@@ -34,3 +34,13 @@ export const P = {
 /** Decls for an absolutely positioned overlay root that fills the viewport (and the docs preview). */
 export const overlayBase: Decls = { position: 'fixed', inset: '0', display: 'flex', 'align-items': 'center', 'justify-content': 'center', 'z-index': '50', background: v('color-backdrop'), 'box-sizing': 'border-box', padding: v('space-24') };
 export const hiddenRule = { sel: '[hidden]', decls: { display: 'none' } };
+
+/** Invisible 32px hit area, centred on a control that is drawn smaller. Nothing visible changes. */
+export const hitArea = {
+  sel: '::after',
+  decls: { content: "''", position: 'absolute', top: '50%', left: '50%', width: `max(100%, ${v('size-32')})`, height: `max(100%, ${v('size-32')})`, translate: '-50% -50%' } as Decls,
+};
+/** Controls drawn under 32px tall. */
+export const SMALL_TARGETS = ['menu__item', 'disclosure__summary', 'check__box', 'switch', 'radio', 'segmented__item', 'togglegroup__item', 'toast__action', 'toast__close', 'alert__close', 'banner__action', 'banner__close', 'tag__close', 'rating__star', 'swatch', 'dtable__sort', 'colorpicker__hue', 'chart__key'].map((c) => `${p}-${c}`);
+/** Figures that change or line up in columns. */
+export const TABULAR = ['pager__btn', 'table__cell', 'dtable__cell', 'number__input', 'otp__cell', 'stat__value', 'progress-ring__label', 'timer__time', 'cal__day', 'mcal__cell', 'segmented-progress__label'].map((c) => `${p}-${c}`);

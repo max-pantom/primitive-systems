@@ -9,10 +9,10 @@ An agentic component library: one definition per component, six code outputs, a 
 
 ## Connect (pick one)
 
-- **MCP (preferred):** `claude mcp add --transport http primitive-systems https://primitive-systems.vercel.app/mcp`
-- **HTTP:** `https://primitive-systems.vercel.app/api` — `GET /components`, `GET /components/:id`, `POST /code`, `POST /compose`, `GET /search?q=`, `GET /rules`, `GET /tokens`, `POST /theme`, `POST /lint`
+- **MCP (preferred):** `claude mcp add --transport http primitive-systems https://system.primitive8.cc/mcp`
+- **HTTP:** `https://system.primitive8.cc/api` — `GET /components`, `GET /components/:id`, `POST /code`, `POST /compose`, `GET /search?q=`, `GET /rules`, `GET /tokens`, `POST /theme`, `POST /lint`
 - **CLI:** `npx primitive add button --framework react` (also `search`, `info`, `lint`, `theme`, `tokens`, `rules`)
-- **Zero build:** `<script src="https://primitive-systems.vercel.app/p8.js"></script>` then `<p8-button variant="primary">Save</p8-button>`
+- **Zero build:** `<script src="https://system.primitive8.cc/p8.js"></script>` then `<p8-button variant="primary">Save</p8-button>`
 
 ## Workflow
 

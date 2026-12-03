@@ -3,7 +3,7 @@ export const site = {
   name: 'Primitive Systems',
   slug: 'primitive-systems',
   /** Public docs + API + MCP origin. */
-  url: 'https://primitive-systems.vercel.app',
+  url: 'https://system.primitive8.cc',
   cli: 'primitive',
   tagline: 'Agentic components for Primitive 8 apps.',
   description:

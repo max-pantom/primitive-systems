@@ -6,6 +6,8 @@ Generated from `src/rules/rulebook.ts`. Do not edit by hand. Every rule below is
 
 Component styles never contain raw hex, rgb, px or rem values. Everything references a named token (var(--p8-…)). Changing the theme file changes every app.
 
+- **Exception — `p8-colorpicker__hue`:** The hue bar shows the colour wheel itself: its colours are the data being picked, not theme colours.
+- **Exception — `p8-colorpicker__thumb`:** The thumb sits on any picked colour, so it needs a fixed white ring to stay visible.
 
 ### 4 / 8 grid `grid`
 
@@ -79,6 +81,20 @@ Icons come from the Primitive8 Icon Factory pack, 14 or 16px, outline, stroke 1.
 - **Exception — `p8-spinner`:** Loader drawing, not an icon.
 - **Exception — `p8-skeleton`:** Placeholder drawing, not an icon.
 - **Exception — `p8-progress-ring`:** Chart drawing, not an icon.
+
+### 32px touch targets `touch-target`
+
+Every clickable control can be hit in a 32px square. Controls drawn smaller (menu item, checkbox, switch, close button…) keep their size and carry an invisible 32px hit area.
+
+- **Exception — `p8-link`:** Inline text link: its target is the line of text.
+- **Exception — `p8-slider`:** Native range input drawn 20px tall; a pseudo-element cannot extend an input.
+- **Exception — `p8-mt__ruler`:** Dense editor ruler (24px): a larger hit area would cover the clips below it.
+- **Exception — `p8-row--interactive`:** Modifier on a list row, which already has 8px block padding around its text.
+- **Exception — `p8-upload__input`:** Invisible input stretched over the whole drop zone.
+- **Exception — `p8-linkcard`:** A whole card as the link: its content makes it far taller than 32px.
+- **Exception — `p8-check`:** Label row around a checkbox: the box carries the 32px hit area, and a second one on the row would cover it.
+- **Exception — `p8-switch-row`:** Label row around a switch: the switch carries the 32px hit area, and a second one on the row would cover it.
+- **Exception — `p8-tree__item`:** Tree rows are stacked 26px apart: 32px areas would take clicks from the row above.
 
 ### Accessible by default `a11y`
 

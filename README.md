@@ -2,19 +2,19 @@
 
 An **agentic component library** for Primitive 8 apps. Everyday UI (buttons, forms, cards, menus, dialogs, tables, navigation…) defined once, generated for **Astro, Next.js (React/TSX), Svelte, Tailwind, plain HTML and SCSS**, and served to agents through **MCP, HTTP, a CLI, a skill and a `<p8-*>` runtime**.
 
-Docs + live playground: https://primitive-systems.vercel.app
+Docs + live playground: https://system.primitive8.cc
 
 ## For agents (start here)
 
 | Way | How |
 | --- | --- |
-| **MCP (remote)** | `claude mcp add --transport http primitive-systems https://primitive-systems.vercel.app/mcp` |
+| **MCP (remote)** | `claude mcp add --transport http primitive-systems https://system.primitive8.cc/mcp` |
 | **MCP (local)** | `pnpm install && pnpm mcp` (stdio) |
 | **Skill** | copy `skills/primitive-systems/SKILL.md` to `.claude/skills/primitive-systems/SKILL.md` |
-| **HTTP** | `https://primitive-systems.vercel.app/api/components`, `/code`, `/compose`, `/search?q=`, `/rules`, `/tokens`, `/theme`, `/lint` |
+| **HTTP** | `https://system.primitive8.cc/api/components`, `/code`, `/compose`, `/search?q=`, `/rules`, `/tokens`, `/theme`, `/lint` |
 | **CLI** | `npx primitive add button --framework react` · `search` · `info` · `lint` · `theme` · `tokens` · `rules` |
-| **Zero build** | `<script src="https://primitive-systems.vercel.app/p8.js"></script>` → `<p8-button variant="primary">Save</p8-button>` |
-| **llms.txt** | https://primitive-systems.vercel.app/llms.txt |
+| **Zero build** | `<script src="https://system.primitive8.cc/p8.js"></script>` → `<p8-button variant="primary">Save</p8-button>` |
+| **llms.txt** | https://system.primitive8.cc/llms.txt |
 
 MCP tools: `list_templates`, `get_template`, `diff_component`, `list_versions`, `list_components`, `get_component` (props + do/don't guidelines), `get_code`, `compose_code`, `search_components`, `get_rules`, `get_tokens`, `build_theme`, `lint_code`, `get_install`, `get_changelog`.
 
@@ -22,6 +22,7 @@ Release history: `/changelog` (site), `GET /api/changelog` (JSON), and `get_chan
 
 ## Rules and checks
 
+- **System brief:** [SYSTEM.md](SYSTEM.md) — how anything built with the library looks, spaces, reads and behaves.
 - **Rule book:** [RULEBOOK.md](RULEBOOK.md) — 4/8 grid, 12px controls, 16/12 surfaces, default gap 12, menu 6/4, one stroke, dim focus, 14/16 icons from the Primitive8 pack, accessibility. Source of truth: `src/rules/rulebook.ts`.
 - **Check book:** [CHECKBOOK.md](CHECKBOOK.md) — `pnpm rules` checks every component's style rules and rendered markup against the rule book (tokens-only, grid, control/surface padding, gaps, type scale, hairline, focus, disabled, icons, ARIA, labels, contrast). It runs inside `pnpm test`.
 - **Lint your own code:** `npx primitive lint src` flags off-grid padding/margin/radius, gaps other than 4/8/12, raw hex colours and missing labels; add `--fix` (MCP: `lint_code` with `fix: true`) to correct them and list every change.

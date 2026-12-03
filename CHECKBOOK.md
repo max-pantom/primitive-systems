@@ -16,6 +16,7 @@ Run `pnpm rules` to execute every check. The same checks run in `pnpm test`, so 
 | `focus` | Dim focus |
 | `disabled` | Disabled |
 | `icons` | Primitive8 icons only |
+| `touch-target` | 32px touch targets |
 | `a11y` | Accessible by default |
 | `guidelines` | Every component ships do/don't guidelines |
 | `no-brand` | No hardcoded brand |

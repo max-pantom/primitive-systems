@@ -4,15 +4,16 @@
 
 ## Use it
 
-- MCP (remote): https://primitive-systems.vercel.app/mcp
-- HTTP API: https://primitive-systems.vercel.app/api (components, code, compose, search, rules, tokens, theme, lint, install)
-- Runtime: <script src="https://primitive-systems.vercel.app/p8.js"></script> then <p8-button variant="primary">Save</p8-button>
+- MCP (remote): https://system.primitive8.cc/mcp
+- HTTP API: https://system.primitive8.cc/api (components, code, compose, search, rules, tokens, theme, lint, install)
+- Runtime: <script src="https://system.primitive8.cc/p8.js"></script> then <p8-button variant="primary">Save</p8-button>
 - CLI: npx primitive add button --framework react
-- Skill for Claude Code: https://primitive-systems.vercel.app/skill/SKILL.md
-- Rule book: https://primitive-systems.vercel.app/RULEBOOK.md
-- Check book: https://primitive-systems.vercel.app/CHECKBOOK.md
-- Agent instructions: https://primitive-systems.vercel.app/AGENTS.md
-- Changelog: https://primitive-systems.vercel.app/CHANGELOG.md
+- Skill for Claude Code: https://system.primitive8.cc/skill/SKILL.md
+- System brief: https://system.primitive8.cc/SYSTEM.md
+- Rule book: https://system.primitive8.cc/RULEBOOK.md
+- Check book: https://system.primitive8.cc/CHECKBOOK.md
+- Agent instructions: https://system.primitive8.cc/AGENTS.md
+- Changelog: https://system.primitive8.cc/CHANGELOG.md
 
 ## Agent workflow
 
