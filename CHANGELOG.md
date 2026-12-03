@@ -2,6 +2,13 @@
 
 Generated from `src/changelog.ts`. Components are marked **New** or **Refined** in the catalog and in `list_components` (`mark`, `since`).
 
+## 0.14.1 — System pass
+- Fixed: keyboard focus showed the browser outline on top of the dim ring. Components now replace it (still visible in forced-colors mode).
+- Fixed: code in Code Block and Chat Message used the browser monospace font at 12px; it is now Geist Mono at 14px.
+- Fixed: Icon Button and Copy Button are 32px tall (were 30). Breadcrumb links, the Navbar brand and the resize handle get the 32px hit area.
+- Fixed: reduced motion now also stops pulsing skeletons and typing dots, and carousel smooth scrolling.
+- Fixed: clicking inside the Multi-select or Chat Composer box focuses its input; the Calendar agenda has a focus stroke; the Chart legend uses the disabled opacity token.
+
 ## 0.14.0 — Cloudflare, SYSTEM.md, touch targets, reduced motion
 - The site, MCP, API and runtime now live at the origin in site.url (Cloudflare Pages).
 - New: SYSTEM.md, the written brief for how anything built with the library looks, spaces, reads and behaves.

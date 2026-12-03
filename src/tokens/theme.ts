@@ -103,7 +103,7 @@ export function themeToCss(): string {
     block(':root', [...base(), ...vars(theme.color.light, 'color-')]),
     block('[data-theme="dark"]', vars(theme.color.dark, 'color-')),
     // Every transition reads motion-fast, so zeroing it here turns motion off in all outputs.
-    `@media (prefers-reduced-motion: reduce) {\n  :root {\n    --${site.cssPrefix}-motion-fast: 0ms;\n  }\n}`,
+    `@media (prefers-reduced-motion: reduce) {\n  :root {\n    --${site.cssPrefix}-motion-fast: 0ms;\n  }\n  /* Pulsing placeholders and typing dots are SVG animations, which tokens cannot time. */\n  svg *:has(> animate[attributeName="opacity"]) {\n    opacity: 1 !important;\n  }\n}`,
   ].join('\n\n');
 }
 

@@ -48,12 +48,19 @@ const pascal = (s: string) => s.replace(/(^|[-_ ])(\w)/g, (_, __, ch) => ch.toUp
 const rulesFor = (node: Node): Rule[] => usedClasses(node).map((k) => ruleMap.get(k)).filter(Boolean) as Rule[];
 const declLines = (d: Decls, important = false) => Object.entries(d).map(([k, val]) => `${k}: ${val}${important ? ' !important' : ''};`);
 
+/** A rule that draws its own focus stroke replaces the browser outline. Transparent, so forced-colors mode still shows it. */
+const ownsFocus = (r: Rule) => (r.focus && !r.focus.outline) || (r.nested ?? []).some((n) => n.sel.includes(':focus-visible'));
+const FOCUS_OUTLINE = `var(--${site.cssPrefix}-border-focus) solid transparent`;
+/** Zero specificity: beats the browser default, loses to any hairline outline on the element. */
+const outlineReset = (cls: string) => `:where(.${cls}:focus-visible) {\n  outline: ${FOCUS_OUTLINE};\n}`;
+
 /* ---------- CSS / SCSS ---------- */
 export function css(rules: Rule[], opts: { onlyStates?: boolean; important?: boolean } = {}): string {
   const out: string[] = [];
   for (const r of rules) {
     if (!opts.onlyStates && Object.keys(r.base).length)
       out.push(`.${r.cls} {\n${declLines(r.base).map((l) => `  ${l}`).join('\n')}\n}`);
+    if (ownsFocus(r)) out.push(outlineReset(r.cls));
     for (const s of STATES) {
       const d = r[s];
       if (d) out.push(`.${r.cls}${stateSel[s]} {\n${declLines(d, opts.important).map((l) => `  ${l}`).join('\n')}\n}`);
@@ -80,7 +87,7 @@ export function scss(rules: Rule[]): string {
         const d = r.parent?.[ps];
         if (d) lines.push(`  ${PARENT[ps].scss(r.parent!.cls)} {\n${declLines(d).map((l) => `    ${l}`).join('\n')}\n  }`);
       }
-      return `.${r.cls} {\n${lines.join('\n')}\n}`;
+      return `.${r.cls} {\n${lines.join('\n')}\n}${ownsFocus(r) ? `\n\n${outlineReset(r.cls)}` : ''}`;
     })
     .join('\n\n');
 }
@@ -114,6 +121,7 @@ function tailwindClasses(cls: string[]): string {
   const nested = new Map<string, Decls>();
   for (const k of cls) for (const nx of ruleMap.get(k)?.nested ?? []) nested.set(nx.sel, { ...(nested.get(nx.sel) ?? {}), ...nx.decls });
   for (const [sel, decls] of nested) for (const [p, val] of Object.entries(decls)) out.push(arb(p, val, `[&${sel.replace(/ /g, '_')}]:`));
+  if (cls.some((k) => { const r = ruleMap.get(k); return r && ownsFocus(r); })) out.push(arb('outline', FOCUS_OUTLINE, '[:where(&:focus-visible)]:'));
   const groups = cls.filter((k) => ctxParents.has(k)).map((k) => `group/${k}`);
   return [...groups, ...out].join(' ');
 }

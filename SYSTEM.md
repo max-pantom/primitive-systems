@@ -2,7 +2,7 @@
 
 The single source of truth for how anything built with Primitive Systems looks, spaces, reads and behaves. It is the brief a coding agent gets before it touches UI. Clear constraints make fewer mistakes. When a rule and a hunch disagree, the rule wins.
 
-> Describes version 0.14.0. Lines tagged **[P]** are *proposed*: they go further than what the code enforces and still need Max's confirmation (see Open questions). Everything untagged is taken from `src/tokens/theme.ts`, `src/tokens/builder.ts`, `src/rules/rulebook.ts`, `seeds/`, `src/components/*`, `src/copy/voice.ts` and `skills/primitive-systems/SKILL.md`.
+> Describes version 0.14.1. Lines tagged **[P]** are *proposed*: they go further than what the code enforces and still need Max's confirmation (see Open questions). Everything untagged is taken from `src/tokens/theme.ts`, `src/tokens/builder.ts`, `src/rules/rulebook.ts`, `seeds/`, `src/components/*`, `src/copy/voice.ts` and `skills/primitive-systems/SKILL.md`.
 
 ## 0. Precedence
 
@@ -157,7 +157,7 @@ Field widths are 500 and shrink to their container (`max-width: 100%`). Do not s
 ## 5. Borders, hairlines and elevation
 
 - **One stroke:** `border-hairline` = 0.5px in `ring`. It is drawn as an inset `outline` with `outline-offset: -0.5px` (so it is pixel-complete on all four sides and has no layout impact), or as a single-side `border-*` for dividers (navbar bottom, app-shell sidebar right, table rows, Divider).
-- **Never** box-shadow rings, `1px` borders, double borders, or coloured borders.
+- **Never** box-shadow rings, `1px` borders, double borders, or coloured borders. Three drawings are heavier than a hairline on purpose: the 2px `ink` marker on a selected swatch or timeline clip, the 2px `canvas` gap between stacked avatars, and the radio's filled ring.
 - **No elevation shadows.** `box-shadow` is the 2px focus stroke only. One exception: the colour picker thumb, which needs a ring to stay visible on any colour.
 - **No decorative gradients.** Gradients appear only where they are the data: the colour picker area and hue bar, and the media timeline ruler.
 - Which things get a hairline: cards, dialogs, sheets, popovers, menus, toolbars, alerts, toasts, stat cards, disclosure, bordered empty states, ghost buttons, checkboxes, the switch thumb, the framed app shell.
@@ -173,14 +173,14 @@ Field widths are 500 and shrink to their container (`max-width: 100%`). Do not s
 | Hover | `control-strong` fill. Ghost and flat buttons, list rows, nav items hover to `control`. Primary: fill stays `ink`, `opacity: 0.8` (`opacity-hover`). Muted text (tab, nav item) goes to `ink`. |
 | Pressed | `control-strong`; switch and slider thumbs stretch into a pill while pressed. |
 | Selected / current | `control-strong` fill + `ink` text (tab, menu item, nav item). Use `aria-selected` / `aria-current="page"` / `aria-checked`. Checked checkbox and switch: `ink` fill. |
-| Focus-visible | A dim **2px** stroke: `box-shadow: 0 0 0 2px var(--p8-color-ring-focus)`. Text fields instead take the hover fill (`control-strong`) and no ring. No solid outline ring, no offset ring. |
+| Focus-visible | A dim **2px** stroke: `box-shadow: 0 0 0 2px var(--p8-color-ring-focus)`. Text fields instead take the hover fill (`control-strong`) and no ring. No solid outline ring, no offset ring. The browser outline is replaced by a transparent one, which still shows in forced-colors mode. |
 | Disabled | `opacity: 0.5` and `cursor: not-allowed`. Nothing else: no colour change, no strikethrough. |
 | Invalid | Field outline becomes a hairline in `ink`; message replaces the hint. |
 | Loading | Spinner (`ink-muted`, 16 / 20 / 24, waits under ~10s), Skeleton (text, card, table, list, image variants) for content with known shape, Progress when the percentage is known. Never a spinner and a skeleton together. |
 | Empty | Empty State: icon, title "No {things} yet", one sentence, one primary action. |
 | Error | Alert (inline) or Dialog (needs a decision). Never colour alone. |
 
-**Motion:** `motion-fast` = 150ms, `motion-ease` = `cubic-bezier(0.2, 0.8, 0.2, 1)`. Use only for `background`, `opacity`, `rotate` (disclosure chevron), `width` / `left` (switch, sidebar collapse), `height` (disclosure), `color`, `border-width` and `text-decoration-color` (links, radios, nav and toggle items). Nothing bounces, slides far, or lasts longer than 150ms. `prefers-reduced-motion: reduce` sets `motion-fast` to 0ms in the theme CSS, which turns every transition off. Always time transitions with the token.
+**Motion:** `motion-fast` = 150ms, `motion-ease` = `cubic-bezier(0.2, 0.8, 0.2, 1)`. Use only for `background`, `opacity`, `rotate` (disclosure chevron), `width` / `left` (switch, sidebar collapse), `height` (disclosure), `color`, `border-width` and `text-decoration-color` (links, radios, nav and toggle items). Nothing bounces, slides far, or lasts longer than 150ms. `prefers-reduced-motion: reduce`: the theme CSS sets `motion-fast` to 0ms (every transition off) and holds pulsing placeholders and typing dots still; the carousel jumps without smooth scrolling. The spinner keeps turning, since it is the only sign of progress. Always time transitions with the token.
 
 ## 7. Icons (P8 icon pack, mandatory)
 

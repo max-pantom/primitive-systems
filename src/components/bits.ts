@@ -17,7 +17,7 @@ export const iconButton: ComponentDef = {
     P.bool('disabled', false, 'Disables the button.'),
   ],
   rules: [
-    { cls: ib.root, base: { display: 'inline-flex', 'align-items': 'center', 'justify-content': 'center', 'box-sizing': 'border-box', 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), border: 'none', background: v('color-control'), color: v('color-ink'), cursor: 'pointer' }, hover: { background: v('color-control-strong') }, focus, disabled: { opacity: v('opacity-disabled'), cursor: 'not-allowed' }, nested: [{ sel: '[hidden]', decls: { display: 'none' } }] },
+    { cls: ib.root, base: { 'min-height': v('size-32'), display: 'inline-flex', 'align-items': 'center', 'justify-content': 'center', 'box-sizing': 'border-box', 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), border: 'none', background: v('color-control'), color: v('color-ink'), cursor: 'pointer' }, hover: { background: v('color-control-strong') }, focus, disabled: { opacity: v('opacity-disabled'), cursor: 'not-allowed' }, nested: [{ sel: '[hidden]', decls: { display: 'none' } }] },
     { cls: ib.ghost, base: { background: 'transparent', ...ringDecl }, hover: { background: v('color-control') } },
     { cls: ib.flat, base: { background: 'transparent' }, hover: { background: v('color-control') } },
     iconRule,
@@ -73,7 +73,7 @@ export const copyButton: ComponentDef = {
   usage: 'Click copies data-copy to the clipboard; the icon swaps to a check for 1.5 seconds.',
   props: [P.text('text', 'Text to copy', 'The string copied.'), P.text('label', 'Copy', 'Visible label. Empty for icon only.'), P.select('variant', ['default', 'ghost'], 'default', 'Fill or hairline.')],
   rules: [
-    { cls: cb.root, base: { display: 'inline-flex', 'align-items': 'center', gap: v('space-8'), 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), border: 'none', background: v('color-control'), color: v('color-ink'), cursor: 'pointer', ...text('sm') }, hover: { background: v('color-control-strong') }, focus },
+    { cls: cb.root, base: { 'min-height': v('size-32'), display: 'inline-flex', 'align-items': 'center', gap: v('space-8'), 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), border: 'none', background: v('color-control'), color: v('color-ink'), cursor: 'pointer', ...text('sm') }, hover: { background: v('color-control-strong') }, focus },
     { cls: `${cb.root}--ghost`, base: { background: 'transparent', ...ringDecl }, hover: { background: v('color-control') } },
     { cls: cb.icon, base: { display: 'none' } },
     { cls: cb.on, base: { display: 'block' } },

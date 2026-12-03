@@ -365,6 +365,7 @@ export const KINDS2: Record<string, string> = {
     if (!f) return;
     if (cl(e, '[data-p8~="composer"] [data-stop]')) f.dispatchEvent(new CustomEvent('p8-stop', { bubbles: true }));
     else if (cl(e, '[data-p8~="composer"] [data-attach]')) f.querySelector('[data-file]').click();
+    else if (!e.target.closest('button, a, input, textarea, label')) f.querySelector('[data-input]').focus();
   }, ${SIG});
   root.addEventListener('change', function (e) {
     var f = cl(e, '[data-p8~="composer"]');

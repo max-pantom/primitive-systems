@@ -41,6 +41,8 @@ export const hitArea = {
   decls: { content: "''", position: 'absolute', top: '50%', left: '50%', width: `max(100%, ${v('size-32')})`, height: `max(100%, ${v('size-32')})`, translate: '-50% -50%' } as Decls,
 };
 /** Controls drawn under 32px tall. */
-export const SMALL_TARGETS = ['menu__item', 'disclosure__summary', 'check__box', 'switch', 'radio', 'segmented__item', 'togglegroup__item', 'toast__action', 'toast__close', 'alert__close', 'banner__action', 'banner__close', 'tag__close', 'rating__star', 'swatch', 'dtable__sort', 'colorpicker__hue', 'chart__key'].map((c) => `${p}-${c}`);
+export const SMALL_TARGETS = ['menu__item', 'disclosure__summary', 'check__box', 'switch', 'radio', 'segmented__item', 'togglegroup__item', 'toast__action', 'toast__close', 'alert__close', 'banner__action', 'banner__close', 'tag__close', 'rating__star', 'swatch', 'dtable__sort', 'colorpicker__hue', 'chart__key', 'breadcrumbs__link', 'navbar__brand', 'resize__handle'].map((c) => `${p}-${c}`);
 /** Figures that change or line up in columns. */
 export const TABULAR = ['pager__btn', 'table__cell', 'dtable__cell', 'number__input', 'otp__cell', 'stat__value', 'progress-ring__label', 'timer__time', 'cal__day', 'mcal__cell', 'segmented-progress__label'].map((c) => `${p}-${c}`);
+/** <code> has a browser font of its own: give it the system mono. */
+export const codeText = { sel: ' code', decls: { 'font-family': v('type-mono'), 'font-size': v('type-size-sm') } as Decls };

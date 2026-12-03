@@ -6,7 +6,7 @@ import { avatar } from './display';
 import { iconButton, copyButton } from './bits';
 import { DOW, monthLabel, monthGrid, validDate } from './pickers';
 import { srOnly } from './kit';
-import { P, focus, hiddenRule, lines, motion, n, p, ringDecl, text } from './shared';
+import { P, focus, hiddenRule, lines, motion, n, p, ringDecl, text, codeText } from './shared';
 import { ICON_NAMES, type IconName } from '../icons/icons';
 import type { ComponentDef, Node, Props, Rule } from './types';
 
@@ -155,7 +155,7 @@ export const calendar: ComponentDef = {
     { cls: mc.num, base: { 'padding-inline': v('space-4') }, nested: [{ sel: '[data-today]', decls: { 'align-self': 'flex-start', 'border-radius': v('radius-full'), background: v('color-ink'), color: v('color-ink-inverse') } }] },
     { cls: mc.ev, base: { 'padding-inline': v('space-4'), 'border-radius': v('radius-4'), background: v('color-control-strong'), color: v('color-ink'), overflow: 'hidden', 'text-overflow': 'ellipsis', 'white-space': 'nowrap' } },
     { cls: mc.more, base: { 'padding-inline': v('space-4'), color: v('color-ink-muted'), 'white-space': 'nowrap' } },
-    { cls: mc.agenda, base: { display: 'flex', 'flex-direction': 'column', gap: v('space-4'), height: v('size-72'), 'overflow-y': 'auto' } },
+    { cls: mc.agenda, base: { display: 'flex', 'flex-direction': 'column', gap: v('space-4'), height: v('size-72'), 'overflow-y': 'auto' }, focus },
     { cls: mc.agendaHead, base: { margin: '0', 'font-weight': v('type-weight-strong') } },
     { cls: mc.agendaList, base: { display: 'flex', 'flex-direction': 'column', gap: v('space-4'), margin: '0', padding: '0', 'list-style': 'none', color: v('color-ink-muted') } },
     iconRule,
@@ -221,7 +221,7 @@ export const chart: ComponentDef = {
     { cls: chc.head, base: { display: 'flex', 'align-items': 'center', 'justify-content': 'space-between', gap: v('space-12') } },
     { cls: chc.title, base: { margin: '0', 'font-weight': v('type-weight-strong'), ...text('sm') } },
     { cls: chc.legend, base: { display: 'flex', gap: v('space-4') } },
-    { cls: chc.key, base: { display: 'inline-flex', 'align-items': 'center', gap: v('space-8'), 'padding-block': v('space-4'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), border: 'none', background: 'transparent', color: v('color-ink'), cursor: 'pointer', ...text('sm') }, hover: { background: v('color-control') }, focus, nested: [{ sel: '[aria-pressed="false"]', decls: { color: v('color-ink-muted') } }, { sel: `[aria-pressed="false"] .${chc.sw}`, decls: { opacity: '0.3' } }] },
+    { cls: chc.key, base: { display: 'inline-flex', 'align-items': 'center', gap: v('space-8'), 'padding-block': v('space-4'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), border: 'none', background: 'transparent', color: v('color-ink'), cursor: 'pointer', ...text('sm') }, hover: { background: v('color-control') }, focus, nested: [{ sel: '[aria-pressed="false"]', decls: { color: v('color-ink-muted') } }, { sel: `[aria-pressed="false"] .${chc.sw}`, decls: { opacity: v('opacity-disabled') } }] },
     { cls: chc.sw, base: { width: v('space-8'), height: v('space-8'), 'border-radius': v('radius-full'), 'flex-shrink': '0' } },
     { cls: chc.plot, base: { display: 'grid', 'grid-template-columns': 'auto minmax(0, 1fr)', 'column-gap': v('space-8'), 'row-gap': v('space-4') } },
     { cls: chc.y, base: { display: 'flex', 'flex-direction': 'column', 'justify-content': 'space-between', height: v('size-160'), color: v('color-ink-muted'), 'text-align': 'right', 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono') } },
@@ -369,8 +369,8 @@ export const chatMessage: ComponentDef = {
     { cls: cm.bubble, base: { display: 'flex', 'flex-direction': 'column', gap: v('space-8'), 'min-width': '0', 'max-width': '100%' } },
     { cls: `${cm.bubble}--user`, base: { 'max-width': '85%', 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-12'), background: v('color-control') } },
     { cls: cm.para, base: { margin: '0', 'overflow-wrap': 'anywhere' } },
-    { cls: cm.code, base: { 'padding-inline': v('space-4'), 'border-radius': v('radius-4'), background: v('color-control-strong'), 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono') } },
-    { cls: cm.pre, base: { margin: '0', 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), background: v('color-control'), overflow: 'auto', 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono'), 'white-space': 'pre' } },
+    { cls: cm.code, base: { 'padding-inline': v('space-4'), 'border-radius': v('radius-4'), background: v('color-control-strong'), 'font-family': v('type-mono'), 'font-size': v('type-size-sm'), 'letter-spacing': v('type-tracking-mono') } },
+    { cls: cm.pre, base: { margin: '0', 'padding-block': v('space-8'), 'padding-inline': v('space-12'), 'border-radius': v('radius-8'), background: v('color-control'), overflow: 'auto', 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono'), 'white-space': 'pre' }, nested: [codeText] },
     { cls: cm.actions, base: { display: 'flex', 'align-items': 'center', gap: v('space-4') } },
     { cls: cm.status, base: { display: 'flex', 'align-items': 'center', gap: v('space-8'), color: v('color-ink-muted') } },
     { cls: cm.typing, base: { color: v('color-ink-muted'), 'margin-block': v('space-8') } },

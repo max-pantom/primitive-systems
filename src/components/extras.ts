@@ -1,7 +1,7 @@
 import { v } from '../tokens/theme';
 import { button, iconNode, iconRule } from './button';
 import { tokenize } from '../lib/highlight';
-import { P, focus, motion, n, p, ringDecl, text } from './shared';
+import { P, focus, motion, n, p, ringDecl, text, codeText } from './shared';
 import { i as inp } from './forms';
 import type { ComponentDef, Node, Props } from './types';
 
@@ -154,7 +154,7 @@ export const codeBlock: ComponentDef = {
     { cls: cd.root, base: { display: 'flex', 'flex-direction': 'column', gap: v('space-12'), 'box-sizing': 'border-box', width: v('size-500'), 'max-width': '100%', 'padding-block': v('space-12'), 'padding-inline': v('space-16'), 'border-radius': v('radius-8'), background: v('color-surface'), color: v('color-syntax-1'), ...ringDecl } },
     { cls: cd.head, base: { display: 'flex', 'align-items': 'center', 'justify-content': 'space-between', gap: v('space-12') } },
     { cls: cd.lang, base: { color: v('color-ink-muted'), ...text('sm'), 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono') } },
-    { cls: cd.pre, base: { margin: '0', overflow: 'auto', 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono'), 'font-size': v('type-size-sm'), 'line-height': v('type-line-sm'), 'font-weight': v('type-weight'), color: v('color-syntax-1'), 'scrollbar-width': 'thin' }, focus },
+    { cls: cd.pre, base: { margin: '0', overflow: 'auto', 'font-family': v('type-mono'), 'letter-spacing': v('type-tracking-mono'), 'font-size': v('type-size-sm'), 'line-height': v('type-line-sm'), 'font-weight': v('type-weight'), color: v('color-syntax-1'), 'scrollbar-width': 'thin' }, focus, nested: [codeText] },
     ...(['t', 'k', 'a', 's', 'v', 'p', 'c'] as const).map((k) => ({ cls: cd[k], base: { color: v(`color-syntax-${{ t: 1, k: 1, a: 2, s: 3, v: 3, p: 4, c: 4 }[k]}`) } })),
   ],
   render(pr: Props): Node {

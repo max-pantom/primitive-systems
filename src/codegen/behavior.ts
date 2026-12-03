@@ -498,7 +498,7 @@ const KINDS: Record<string, string> = {
     var opt = cl(e, '[data-p8~="multi"] [role="option"]'), close = cl(e, '[data-p8~="multi"] [data-chip] [data-close]');
     if (opt) { mSet(m, opt, opt.getAttribute('aria-selected') !== 'true'); m.querySelector('input').focus(); return; }
     if (close) { var chip = close.closest('[data-chip]'), label = chip.getAttribute('data-chip'); mOpts(m).forEach(function (o) { if (mLabel(o) === label) o.setAttribute('aria-selected', 'false'); }); mUnchip(m, label); m.dispatchEvent(new CustomEvent('p8-change', { bubbles: true, detail: { value: Array.from(m.querySelectorAll('[data-chips] [data-chip]')).map(function (c) { return c.getAttribute('data-chip'); }) } })); return; }
-    if (e.target.tagName === 'INPUT' || e.target.closest('[data-chips]') === null) mOpen(m, true);
+    if (e.target.tagName === 'INPUT' || e.target.closest('[data-chips]') === null) { m.querySelector('input').focus(); mOpen(m, true); }
   }, ${SIG});
   root.addEventListener('input', function (e) {
     var m = cl(e, '[data-p8~="multi"]');
@@ -577,7 +577,7 @@ const KINDS: Record<string, string> = {
     tr.addEventListener('scroll', upd, ${SIG});
     upd();
   });
-  function cGo(c, dir) { var tr = c.querySelector('[data-track]'); if (tr.scrollBy) tr.scrollBy({ left: dir * tr.clientWidth, behavior: 'smooth' }); else tr.scrollLeft += dir * tr.clientWidth; }
+  function cGo(c, dir) { var tr = c.querySelector('[data-track]'); if (tr.scrollBy) tr.scrollBy({ left: dir * tr.clientWidth, behavior: window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); else tr.scrollLeft += dir * tr.clientWidth; }
   root.addEventListener('click', function (e) {
     var b = cl(e, '[data-p8~="carousel"] [data-dir]');
     if (b && !b.disabled) cGo(b.closest('[data-p8~="carousel"]'), Number(b.getAttribute('data-dir')));
