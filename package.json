@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "tsx scripts/build-runtime.ts && astro dev",
     "build": "tsx scripts/build-runtime.ts && tsx scripts/build-api.ts && tsx scripts/build-cli.ts && astro build",
+    "build:cf": "tsx scripts/build-runtime.ts && tsx scripts/build-api.ts && tsx scripts/build-cli.ts && astro build && node cfw/build.mjs",
+    "deploy:cf:preview": "npm run build:cf && npx wrangler pages deploy dist --project-name=primitive-systems --branch=preview",
+    "deploy:cf": "npm run build:cf && npx wrangler pages deploy dist --project-name=primitive-systems --branch=main",
     "api": "tsx src/server/http.ts",
     "mcp": "tsx src/server/mcp.ts",
     "test": "vitest run",

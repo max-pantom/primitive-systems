@@ -44,6 +44,29 @@ pnpm rules        # run the check book; pnpm rules:md regenerates RULEBOOK.md / 
 pnpm build        # runtime + API + CLI bundles, then the static site
 ```
 
+## Cloudflare Pages deploy
+
+`primitive-systems` is a Direct Upload Cloudflare Pages project (`system.primitive8.cc`, `primitive-systems.pages.dev`). No GitHub repo is connected, so a git push does not deploy. The project already has the `nodejs_compat` compatibility flag. There are no R2, KV, or D1 bindings, and no Pages env vars (usage tracking stays in-memory unless you later add Upstash `UPSTASH_REDIS_REST_*` or `KV_REST_API_*` secrets on the project).
+
+Always use `npm run build:cf` (or `pnpm build:cf`) before `wrangler pages deploy dist`. A bare `pnpm build` or `npm run build` only writes the static site; `cfw/build.mjs` is what generates `dist/_worker.js`, which serves `/api/*` and `/mcp`. Deploying `dist` without `_worker.js` wipes the HTTP API and the remote MCP server.
+
+```sh
+git pull
+pnpm install
+pnpm deploy:cf:preview   # build + upload to the preview branch
+pnpm deploy:cf           # build + upload to production (main)
+```
+
+Or, step by step:
+
+```sh
+pnpm build:cf            # full site build + bundle dist/_worker.js
+npx wrangler pages deploy dist --project-name=primitive-systems --branch=preview
+npx wrangler pages deploy dist --project-name=primitive-systems --branch=main
+```
+
+`npm i` / `npm run deploy:cf:preview` / `npm run deploy:cf` work the same way. Prefer `pnpm` here because this repo's lockfile is `pnpm-lock.yaml`.
+
 A component is one definition in `src/components/` (props, style rules over named tokens, a framework-agnostic node tree) plus do/don't guidelines in `src/components/guidelines.ts`. Everything else — six code outputs, behavior script, docs page, MCP/HTTP payloads — is generated.
 
 Name, tagline and URL live only in `src/config/site.ts`. Icons come only from https://factory.primitive8.cc/icons.
